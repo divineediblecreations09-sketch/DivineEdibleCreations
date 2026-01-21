@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Divine Edible Creations | Psalm 34:8</title>
+  <meta name="description" content="Divine Edible Creations — faith-inspired recipes, signature Bundt cakes, cookies, and more. Psalm 34:8." />
+
+  <style>
+    :root{
+      --purple:#3b1b5a;
+      --purple2:#2a0f43;
+      --gold:#d4af37;
+      --cream:#fff6e6;
+      --ink:#1b1b1f;
+      --card:#ffffff;
+      --muted:#6b6b74;
+      --border:rgba(212,175,55,.35);
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(212,175,55,.22), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(255,246,230,.55), transparent 55%),
+                  linear-gradient(180deg, var(--purple2), var(--purple));
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:16px 0; color:var(--cream);
+    }
+    .brand{
+      line-height:1.05;
+      display:flex; flex-direction:column;
+      gap:6px;
+    }
+    .brand .name{
+      font-size:1.35rem; font-weight:800; letter-spacing:.3px;
+    }
+    .brand .psalm{
+      font-size:.95rem; color:rgba(255,246,230,.9);
+      letter-spacing:.8px;
+    }
+    nav{
+      display:flex; gap:14px; flex-wrap:wrap;
+      font-weight:600; font-size:.95rem;
+    }
+    nav a{
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,246,230,.18);
+      background: rgba(255,246,230,.06);
+    }
+    nav a:hover{background: rgba(255,246,230,.12)}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.9));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:26px;
+    }
+
+    .hero h1{
+      margin:0 0 10px 0;
+      font-size:2.2rem;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0 0 18px 0;
+      color:#2b2b33;
+      font-size:1.05rem;
+      line-height:1.55;
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 20px}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(59,27,90,.18);
+      background: rgba(212,175,55,.12);
+      font-weight:650;
+      font-size:.92rem;
+    }
+    .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:10px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:.2px;
+      border:1px solid transparent;
+    }
+    .btn.primary{
+      background: linear-gradient(90deg, var(--gold), #f2d57a);
+      color:#2a0f43;
+      border-color: rgba(59,27,90,.25);
+    }
+    .btn.secondary{
+      background: rgba(59,27,90,.08);
+      border-color: rgba(59,27,90,.22);
+      color: #2a0f43;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .note{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .highlight{
+      color:var(--cream);
+      background: linear-gradient(90deg, rgba(212,175,55,.22), rgba(255,246,230,.08));
+      border:1px solid rgba(212,175,55,.35);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+    .highlight h2{
+      margin:0 0 8px 0; font-size:1.4rem;
+    }
+    .highlight p{margin:0 0 16px 0; line-height:1.55; color:rgba(255,246,230,.92)}
+    .statgrid{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+    }
+    @media (max-width: 520px){
+      .statgrid{grid-template-columns:1fr}
+    }
+    .stat{
+      background: rgba(255,246,230,.08);
+      border:1px solid rgba(255,246,230,.18);
+      border-radius:14px;
+      padding:14px;
+    }
+    .stat .k{font-weight:900; color:var(--gold)}
+    .stat .v{color:rgba(255,246,230,.92); margin-top:6px}
+
+    .section{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    @media (max-width: 950px){
+      .section{grid-template-columns:1fr}
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.12);
+    }
+    .card h3{margin:0 0 8px 0}
+    .card p{margin:0; color:#2f2f38; line-height:1.5}
+    .card .small{margin-top:10px; color:var(--muted); font-size:.95rem}
+    .card a{display:inline-block; margin-top:14px; font-weight:800; text-decoration:none; color:var(--purple)}
+
+    .footer{
+      margin:26px 0 10px;
+      color:rgba(255,246,230,.85);
+      font-size:.92rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .footer a{color:rgba(255,246,230,.95)}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="name">Divine Edible Creations</div>
+        <div class="psalm">Psalm 34:8</div>
+      </div>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#local">Local Orders</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="panel">
+        <h1>Faith-inspired baking you can trust.</h1>
+        <p>
+          Welcome to <strong>Divine Edible Creations</strong> — thoughtfully crafted recipes and sweet creations made
+          with care, clarity, and comfort in mind. Whether you’re baking for family, community, or a special moment,
+          you’ll find dependable instructions and bakery-style results.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Digital Recipes</span>
+          <span class="chip">Signature Bundt Cakes</span>
+          <span class="chip">Cookies • Muffins • More</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="https://www.etsy.com/" target="_blank" rel="noopener">Shop on Etsy</a>
+          <a class="btn secondary" href="#shop">See What’s Available</a>
+          <a class="btn secondary" href="#contact">Contact</a>
+        </div>
+
+        <div class="note">
+          Tip: Etsy is your current storefront for built-in traffic. This website is your brand home base.
+        </div>
+      </section>
+
+      <aside class="highlight">
+        <h2>Featured: Divine Red Velvet Bundt Cake</h2>
+        <p>
+          A signature, from-scratch recipe designed for a moist crumb, classic red velvet flavor, and a beautiful Bundt presentation.
+        </p>
+        <div class="statgrid">
+          <div class="stat">
+            <div class="k">Instant Download</div>
+            <div class="v">Digital recipe — bake on your schedule</div>
+          </div>
+          <div class="stat">
+            <div class="k">Home-Baker Friendly</div>
+            <div class="v">Clear steps & dependable results</div>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <a class="btn primary" href="https://www.etsy.com/" target="_blank" rel="noopener">Get the Recipe on Etsy</a>
+        </div>
+      </aside>
+    </main>
+
+    <section id="shop" class="section" aria-label="Shop">
+      <div class="card">
+        <h3>Digital Recipes</h3>
+        <p>From-scratch, faith-inspired recipes written clearly so you can bake with confidence.</p>
+        <div class="small">Best for: quick wins, repeat baking, gifting</div>
+        <a href="https://www.etsy.com/" target="_blank" rel="noopener">Shop recipes →</a>
+      </div>
+      <div class="card">
+        <h3>Bundles & Mini Collections</h3>
+        <p>Curated recipe sets designed to save you time and give you a complete baking plan.</p>
+        <div class="small">Best for: holidays, events, building your baking rotation</div>
+        <a href="https://www.etsy.com/" target="_blank" rel="noopener">Browse bundles →</a>
+      </div>
+      <div class="card">
+        <h3>Seasonings</h3>
+        <p>Signature blends (like the Divine Poultry Blend) built for repeatable, delicious flavor.</p>
+        <div class="small">Best for: weeknight cooking & meal prep</div>
+        <a href="#contact">Ask about seasonings →</a>
+      </div>
+    </section>
+
+    <section id="local" class="panel" style="margin-top:18px">
+      <h2 style="margin:0 0 10px 0">Local Orders & Daytime Delivery</h2>
+      <p style="margin:0; line-height:1.6">
+        I offer select baked goods locally by request, with <strong>48 hours advance notice</strong>.
+        <strong>Daytime delivery only</strong>.
+      </p>
+      <ul style="margin:14px 0 0 18px; line-height:1.7">
+        <li>Cookies</li>
+        <li>Pound Cakes</li>
+        <li>Banana Bread</li>
+        <li>No-Carb Muffins</li>
+      </ul>
+      <div class="note">Use the contact section below to request availability, pricing, and ordering details.</div>
+    </section>
+
+    <section id="about" class="panel" style="margin-top:18px">
+      <h2 style="margin:0 0 10px 0">About Divine Edible Creations</h2>
+      <p style="margin:0; line-height:1.6">
+        Divine Edible Creations is built on the joy of sharing food with family, friends, and community.
+        My goal is to provide comforting recipes and sweet creations that feel familiar, dependable, and special —
+        made with care and intention.
+      </p>
+      <p style="margin:12px 0 0 0; color:var(--muted)">Psalm 34:8</p>
+    </section>
+
+    <section id="contact" class="panel" style="margin-top:18px">
+      <h2 style="margin:0 0 10px 0">Contact</h2>
+      <p style="margin:0 0 12px 0; line-height:1.6">
+        For local orders, questions, or collaborations, send a message below.
+      </p>
+
+      <!-- Simple mailto form (works anywhere). Replace email with your preferred contact email. -->
+      <form action="mailto:aviyah72@gmail.com" method="post" enctype="text/plain" style="display:grid; gap:10px; max-width:680px">
+        <input name="name" placeholder="Your name" required style="padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,.18)">
+        <input name="email" placeholder="Your email" required style="padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,.18)">
+        <textarea name="message" placeholder="Your message" rows="5" required style="padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,.18)"></textarea>
+        <button class="btn primary" type="submit" style="cursor:pointer">Send Message</button>
+      </form>
+
+      <div class="note">Note: This form opens your email app. If you want a built-in form (Wix/Squarespace/Shopify/WordPress), I’ll format it for that platform.</div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Divine Edible Creations • Psalm 34:8</div>
+      <div>
+        <a href="#shop">Shop</a> • <a href="#local">Local</a> • <a href="#contact">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
